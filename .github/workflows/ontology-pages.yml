@@ -2,7 +2,7 @@ name: H2KG controlled publication
 "on":
   push:
     branches: [main]
-    paths: ['pages-distributions/pins.json']
+    paths: ['pages-distributions/pins.json', '.github/workflows/ontology-pages.yml']
   workflow_dispatch:
     inputs:
       action:
@@ -37,12 +37,14 @@ jobs:
           set -eu
           python3 -c 'import json,os,sys; p=json.load(open("pages-distributions/pins.json"))[os.environ["ACTION"]]; sys.exit(0 if p["sha256"] == os.environ["PIN"] else 1)'
           python3 pages-distributions/pack_pages.py "$ACTION"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          mkdir verified-site
+          tar -xf artifact.tar -C verified-site
+          python3 -c 'import json,os,pathlib; assert sum(p.is_file() for p in pathlib.Path("verified-site").rglob("*")) == json.load(open("pages-distributions/pins.json"))[os.environ["ACTION"]]["files"]'
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           name: github-pages
-          path: artifact.tar
+          path: verified-site
           retention-days: 1
-          if-no-files-found: error
   deploy:
     needs: stage
     runs-on: ubuntu-24.04
