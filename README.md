@@ -1,5 +1,25 @@
 # AIMWORKS
 
+## H2KG 2.4.0
+
+[Release](https://github.com/ViMiLabs/AIMWORKS/releases/tag/v2.4.0) |
+[Explore](https://vimilabs.github.io/AIMWORKS/pages/explore.html) |
+[Notes](ontology_release/output/ontology/RELEASE_NOTES.md) |
+[Checksums](ontology_release/output/ontology/manifest.json) |
+[Licenses](ontology_release/output/ontology/licenses/NOTICE.txt)
+
+Use the versioned download and verify its SHA-256 before use. For offline OWL
+software use the bundled catalog. The [runtime provenance rules](ontology_release/output/ontology/licenses/PROV-IMPLEMENTATION.txt)
+are partial inputs to the included verifier and OWL software, not a normative
+PROV specification. For the standard see [W3C PROV-O](https://www.w3.org/TR/prov-o/).
+
+This is a distribution tag. The manifest identifies the release files, not
+every old example or generated file in this repository. Historical build
+instructions below do not regenerate this distribution. Pages uses pinned
+archives and supports rollback. Only the matching release tag publishes
+verified assets; existing public assets are never replaced automatically.
+
+
 <p align="center">
   <img src="./docs/assets/AIMWORKS_Logo.png" alt="AIMWORKS logo" width="320">
 </p>

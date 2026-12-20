@@ -1,0 +1,137 @@
+[
+  {
+    "conditions": {},
+    "decision": "Accept",
+    "default_assertion": false,
+    "factors": {},
+    "guide": "b9f1312d52b74709ea49",
+    "id": "UNIT-01",
+    "mode": "blocked",
+    "note": "Block the mapping for geometric-area capacitance. Preserve F/cm² and its geometric basis. Never replace with F or F/m.",
+    "requires": [],
+    "rule": "U01",
+    "target": "https://w3id.org/h2kg/hydrogen-ontology#DoubleLayerCapacitance",
+    "unit": null
+  },
+  {
+    "conditions": {
+      "basis": "carbon_mass",
+      "ionomer_free": true,
+      "material": "Pt/C",
+      "pore_scope": "primary_and_secondary",
+      "quantity": "total_pore_volume"
+    },
+    "decision": "Revise",
+    "default_assertion": false,
+    "factors": {
+      "cm³/g": "0.001",
+      "cm³/gC": "0.001",
+      "m³/g": "1000",
+      "m³/gC": "1000"
+    },
+    "guide": "c8ba6a37cd0ed84f9140",
+    "id": "UNIT-02",
+    "mode": "conditional",
+    "note": "Require ionomer-free Pt/C, total primary plus secondary pore volume and carbon basis. Convert m³/gC by 1000 or cm³/gC by 0.001 to m³/kg with carbon basis retained.",
+    "requires": [
+      "locator",
+      "method",
+      "property",
+      "unit",
+      "value"
+    ],
+    "rule": "U02",
+    "target": "https://w3id.org/h2kg/hydrogen-ontology#TotalPoreVolume",
+    "unit": "http://qudt.org/vocab/unit/M3-PER-KiloGM"
+  },
+  {
+    "conditions": {
+      "basis": "geometric_area",
+      "quantity": "current_per_area"
+    },
+    "decision": "Accept",
+    "default_assertion": false,
+    "factors": {
+      "mA/cm²": "10"
+    },
+    "guide": "9bfaf031b68b22d26ea8",
+    "id": "UNIT-03",
+    "mode": "conditional",
+    "note": "Convert mA/cm² by 10 to A/m² only on a documented geometric area. Keep the regime unassigned unless independently established.",
+    "requires": [
+      "locator",
+      "method",
+      "property",
+      "unit",
+      "value"
+    ],
+    "rule": "U03",
+    "target": "https://w3id.org/h2kg/hydrogen-ontology#CurrentDensity",
+    "unit": "http://qudt.org/vocab/unit/A-PER-M2"
+  },
+  {
+    "conditions": {
+      "basis": "geometric_area",
+      "quantity": "current_per_area",
+      "regime": "limiting"
+    },
+    "decision": "Accept",
+    "default_assertion": false,
+    "factors": {
+      "mA/cm²": "10"
+    },
+    "guide": "b84abc39d954f247432b",
+    "id": "UNIT-04",
+    "mode": "conditional",
+    "note": "Convert mA/cm² by 10 to A/m² only on a documented geometric area. Require a limiting regime, not just a sampled maximum.",
+    "requires": [
+      "locator",
+      "method",
+      "property",
+      "unit",
+      "value"
+    ],
+    "rule": "U03",
+    "target": "https://w3id.org/h2kg/hydrogen-ontology#LimitingCurrentDensity",
+    "unit": "http://qudt.org/vocab/unit/A-PER-M2"
+  },
+  {
+    "conditions": {
+      "basis": "time",
+      "quantity": "potential_ramp"
+    },
+    "decision": "Accept",
+    "default_assertion": false,
+    "factors": {
+      "mV/s": "0.001"
+    },
+    "guide": "194a07057d16b327ac80",
+    "id": "UNIT-05",
+    "mode": "conditional",
+    "note": "Only change of potential per time permits mV/s × 0.001 to V/s. Preserve sign, bounds, phase and uncertainty. Never infer frequency, a phase or an unverified quantity kind.",
+    "requires": [
+      "locator",
+      "method",
+      "property",
+      "unit",
+      "value"
+    ],
+    "rule": "U04",
+    "target": "https://w3id.org/h2kg/hydrogen-ontology#ScanRate",
+    "unit": "http://qudt.org/vocab/unit/V-PER-SEC"
+  },
+  {
+    "conditions": {},
+    "decision": "Accept",
+    "default_assertion": false,
+    "factors": {},
+    "guide": "c381fb26d0d3e2c68b0f",
+    "id": "UNIT-06",
+    "mode": "blocked",
+    "note": "Block this areal to mass-specific mapping. Separate areal rescaling from a material-specific calculation that requires matched catalyst loading, region, device and operating point.",
+    "requires": [],
+    "rule": "U05",
+    "target": "https://w3id.org/h2kg/hydrogen-ontology#PowerDensity",
+    "unit": null
+  }
+]

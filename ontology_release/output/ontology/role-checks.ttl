@@ -1,0 +1,160 @@
+@prefix h: <https://w3id.org/h2kg/hydrogen-ontology#> .
+@prefix profile: <https://w3id.org/h2kg/hydrogen-ontology/profile/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+profile:Role_hasInputData_Object_0 a sh:NodeShape ;
+    sh:class h:Data ;
+    sh:message "hasInputData requires Data on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:hasInputData .
+
+profile:Role_hasInputData_Subject_0 a sh:NodeShape ;
+    sh:class h:Process ;
+    sh:message "hasInputData requires Process on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:hasInputData .
+
+profile:Role_hasInputMaterial_Object_0 a sh:NodeShape ;
+    sh:class h:Matter ;
+    sh:message "hasInputMaterial requires Matter on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:hasInputMaterial .
+
+profile:Role_hasInputMaterial_Subject_0 a sh:NodeShape ;
+    sh:class h:Process ;
+    sh:message "hasInputMaterial requires Process on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:hasInputMaterial .
+
+profile:Role_hasMeasurementSubject_Object_0 a sh:NodeShape ;
+    sh:class h:Matter ;
+    sh:message "hasMeasurementSubject requires Matter on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:hasMeasurementSubject .
+
+profile:Role_hasMeasurementSubject_Subject_0 a sh:NodeShape ;
+    sh:class h:Measurement ;
+    sh:message "hasMeasurementSubject requires Measurement on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:hasMeasurementSubject .
+
+profile:Role_hasOutputData_Object_0 a sh:NodeShape ;
+    sh:class h:Data ;
+    sh:message "hasOutputData requires Data on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:hasOutputData .
+
+profile:Role_hasOutputData_Subject_0 a sh:NodeShape ;
+    sh:class h:Process ;
+    sh:message "hasOutputData requires Process on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:hasOutputData .
+
+profile:Role_hasOutputMaterial_Object_0 a sh:NodeShape ;
+    sh:class h:Matter ;
+    sh:message "hasOutputMaterial requires Matter on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:hasOutputMaterial .
+
+profile:Role_hasOutputMaterial_Subject_0 a sh:NodeShape ;
+    sh:class h:Process ;
+    sh:message "hasOutputMaterial requires Process on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:hasOutputMaterial .
+
+profile:Role_hasParameter_Object_0 a sh:NodeShape ;
+    sh:class h:Parameter ;
+    sh:message "hasParameter requires Parameter on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:hasParameter .
+
+profile:Role_hasParameter_Subject_0 a sh:NodeShape ;
+    sh:class h:Process ;
+    sh:message "hasParameter requires Process on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:hasParameter .
+
+profile:Role_hasQuantityValue_Object_0 a sh:NodeShape ;
+    sh:class qudt:QuantityValue ;
+    sh:message "hasQuantityValue requires QuantityValue on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:hasQuantityValue .
+
+profile:Role_hasQuantityValue_Subject_0 a sh:NodeShape ;
+    sh:class h:Property ;
+    sh:message "hasQuantityValue requires Property on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:hasQuantityValue .
+
+profile:Role_hasReferenceScale_Object_0 a sh:NodeShape ;
+    sh:class h:ReferenceScale ;
+    sh:message "hasReferenceScale requires ReferenceScale on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:hasReferenceScale .
+
+profile:Role_hasReferenceScale_Subject_0 a sh:NodeShape ;
+    sh:class h:InformationEntity ;
+    sh:message "hasReferenceScale requires InformationEntity on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:hasReferenceScale .
+
+profile:Role_hasSubProcess_Object_0 a sh:NodeShape ;
+    sh:class h:Process ;
+    sh:message "hasSubProcess requires Process on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:hasSubProcess .
+
+profile:Role_hasSubProcess_Subject_0 a sh:NodeShape ;
+    sh:class h:Process ;
+    sh:message "hasSubProcess requires Process on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:hasSubProcess .
+
+profile:Role_isSubProcessOf_Object_0 a sh:NodeShape ;
+    sh:class h:Process ;
+    sh:message "isSubProcessOf requires Process on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:isSubProcessOf .
+
+profile:Role_isSubProcessOf_Subject_0 a sh:NodeShape ;
+    sh:class h:Process ;
+    sh:message "isSubProcessOf requires Process on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:isSubProcessOf .
+
+profile:Role_measures_Object_0 a sh:NodeShape ;
+    sh:class h:Property ;
+    sh:message "measures requires Property on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:measures .
+
+profile:Role_measures_Subject_0 a sh:NodeShape ;
+    sh:class h:Measurement ;
+    sh:message "measures requires Measurement on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:measures .
+
+profile:Role_normalizedTo_Object_0 a sh:NodeShape ;
+    sh:class h:NormalizationBasis ;
+    sh:message "normalizedTo requires NormalizationBasis on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:normalizedTo .
+
+profile:Role_ofProperty_Object_0 a sh:NodeShape ;
+    sh:class h:Property ;
+    sh:message "ofProperty requires Property on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:ofProperty .
+
+profile:Role_ofProperty_Subject_0 a sh:NodeShape ;
+    sh:class h:InformationEntity ;
+    sh:message "ofProperty requires InformationEntity on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:ofProperty .
+
+profile:Role_usesInstrument_Object_0 a sh:NodeShape ;
+    sh:class h:Instrument ;
+    sh:message "usesInstrument requires Instrument on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:usesInstrument .
+
+profile:Role_usesInstrument_Subject_0 a sh:NodeShape ;
+    sh:class h:Process ;
+    sh:message "usesInstrument requires Process on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:usesInstrument .
+
+profile:Role_usesReferenceElectrode_Object_0 a sh:NodeShape ;
+    sh:class h:ReferenceElectrode ;
+    sh:message "usesReferenceElectrode requires ReferenceElectrode on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:usesReferenceElectrode .
+
+profile:Role_usesReferenceElectrode_Subject_0 a sh:NodeShape ;
+    sh:class h:Measurement ;
+    sh:message "usesReferenceElectrode requires Measurement on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:usesReferenceElectrode .
+
+profile:Role_usesSoftware_Object_0 a sh:NodeShape ;
+    sh:class h:SoftwareArtifact ;
+    sh:message "usesSoftware requires SoftwareArtifact on its object. Check explicit typing before inference."@en ;
+    sh:targetObjectsOf h:usesSoftware .
+
+profile:Role_usesSoftware_Subject_0 a sh:NodeShape ;
+    sh:class h:Process ;
+    sh:message "usesSoftware requires Process on its subject. Check explicit typing before inference."@en ;
+    sh:targetSubjectsOf h:usesSoftware .
+

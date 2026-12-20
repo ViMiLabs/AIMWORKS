@@ -1,0 +1,68 @@
+# PROV-O: The PROV Ontology, Timothy Lebo, Satya Sahoo and Deborah McGuinness (eds.), W3C Recommendation, 30 April 2013, https://www.w3.org/TR/2013/REC-prov-o-20130430/ and https://www.w3.org/ns/prov-o.ttl
+# Copyright (c) 2011-2013 W3C (MIT, ERCIM, Keio, Beihang). All Rights Reserved. W3C liability, trademark and document use rules apply. Original document terms are preserved in W3C.txt.
+# Copyright © 2015 W3C® (MIT, ERCIM, Keio, Beihang). This software or document includes material copied from or derived from PROV-O: The PROV Ontology, https://www.w3.org/TR/2013/REC-prov-o-20130430/.
+# Copyright © 2023 W3C®. This software or document includes material copied from or derived from PROV-O: The PROV Ontology, https://www.w3.org/TR/2013/REC-prov-o-20130430/.
+# The H2KG import imports/prov.ttl selects 14 statements from that machine-readable source, omits the others, serializes the selection in Turtle and adds four statements of local module metadata. It is not complete PROV-O, a replacement specification, or endorsed by W3C. The W3C material is not relicensed under H2KG's CC BY terms. This is operational input to the included verify.py software and OWL reasoners. It is not published for use as a technical specification. Retain all notices. W3C Document License: https://www.w3.org/copyright/document-license-2023/ (W3C.txt). See PROV-IMPLEMENTATION.txt.
+# Runtime checks: ../verify.py
+# H2KG provenance runtime support
+# 
+# This file accompanies the H2KG implementation software; the applicable W3C Document License is reproduced in the import itself and in licenses/W3C.txt in the distribution.
+# Original specification: PROV-O: The PROV Ontology, W3C Recommendation 30 April 2013, https://www.w3.org/TR/2013/REC-prov-o-20130430/
+# Original vocabulary: https://www.w3.org/ns/prov-o.ttl
+# Upstream SHA-256: 7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96
+# 
+# imports/prov.ttl is a partial, executable rule resource for the adjacent verify.py and compatible OWL software. With the provided catalog the same resource runs offline. Its public import IRI lets an OWL loader obtain the identical bytes without a local catalog. Neither the file nor its use defines a replacement vocabulary, an extension to PROV conformance requirements or a new technical specification. Refer to the W3C Recommendation for the specification. Omitted statements must not be interpreted as negative assertions.
+# 
+# The software uses unchanged domain/range, inverse and disjointness axioms to type input and output data and their producing activity, to infer inverse generation and to reject an activity that is also its own data entity. The file adds its own four local header statements. To test: run python verify.py in the extracted versioned download with RDFLib installed.
+# 
+# W3C Document License implementation provision: https://www.w3.org/copyright/document-license-2023/
+# Earlier license availability: https://lists.w3.org/Archives/Public/spec-prod/2015JanMar/0001.html
+# This use does not depend on a separate software-license grant for RDF. No right to publish derivatives for use as technical specifications is granted. Retain source, status, copyright, implementation notices and license terms. No W3C endorsement.
+# 
+# Original document notice retained:
+# https://www.w3.org/copyright/document-license-2023/
+# Document license - 2023 version
+# Read this page in:
+# 中文（简体）
+# 日本語
+# Status: This document is in effect since 1 January 2023.
+# Public documents on the W3C site are provided by the copyright holders under the following license.
+# License
+# By using and/or copying this document, or the W3C document from which this statement is linked, you (the licensee) agree that you have read, understood, and will comply with the following terms and conditions:
+# Permission to copy, and distribute the contents of this document, or the W3C document from which this statement is linked, in any medium for any purpose and without fee or royalty is hereby granted, provided that you include the following on ALL copies of the document, or portions thereof, that you use:
+# A link or URL to the original W3C document.
+# The pre-existing copyright notice of the original author, or if it doesn't exist, a notice (hypertext is preferred, but a textual representation is permitted) of the form: "Copyright © [$date-of-document] World Wide Web Consortium (https://www.w3.org/). https://www.w3.org/copyright/document-license-2023/ (https://www.w3.org/copyright/document-license-2023/)"
+# If it exists, the STATUS of the W3C document.
+# When space permits, inclusion of the full text of this NOTICE should be provided. We request that authorship attribution be provided in any software, documents, or other items or products that you create pursuant to the implementation of the contents of this document, or any portion thereof.
+# No right to create modifications or derivatives of W3C documents is granted pursuant to this license, except as follows: To facilitate implementation of the technical specifications set forth in this document, anyone may prepare and distribute derivative works and portions of this document in software, in supporting materials accompanying software, and in documentation of software, PROVIDED that all such works include the notice below. HOWEVER, the publication of derivative works of this document for use as a technical specification is expressly prohibited.
+# In addition, "Code Components" —Web IDL in sections clearly marked as Web IDL; and W3C-defined markup (HTML, CSS, etc.) and computer programming language code clearly marked as code examples— are licensed under the W3C Software License.
+# The notice is:
+# "Copyright © 2023 W3C®. This software or document includes material copied from or derived from [title and URI of the W3C document]."
+# Disclaimers
+# THIS DOCUMENT IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR TITLE; THAT THE CONTENTS OF THE DOCUMENT ARE SUITABLE FOR ANY PURPOSE; NOR THAT THE IMPLEMENTATION OF SUCH CONTENTS WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+# COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE DOCUMENT OR THE PERFORMANCE OR IMPLEMENTATION OF THE CONTENTS THEREOF.
+# The name and trademarks of copyright holders may NOT be used in advertising or publicity pertaining to this document or its contents without specific, written prior permission. Title to copyright in this document will at all times remain with copyright holders.
+# Versions
+# This version: https://www.w3.org/copyright/document-license-2023/ (https://www.w3.org/copyright/document-license-2023/)
+# Latest version: https://www.w3.org/copyright/document-license/
+# Previous version: https://www.w3.org/copyright/document-license-2015/ (https://www.w3.org/copyright/document-license-2015/)
+# Changes since the previous document
+# The 2023 version updates the identification of the copyright holder.
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2002/07/owl#disjointWith> <http://www.w3.org/ns/prov#Entity> .
+<http://www.w3.org/ns/prov#Agent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/prov#Activity> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/prov#Entity> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2002/07/owl#inverseOf> <http://www.w3.org/ns/prov#wasGeneratedBy> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/prov#Activity> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/prov#Entity> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/prov#Entity> .
+<http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/prov#Activity> .
+<https://vimilabs.github.io/AIMWORKS/ontology/releases/2.4.0/imports/prov.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://vimilabs.github.io/AIMWORKS/ontology/releases/2.4.0/imports/prov.ttl> <http://www.w3.org/2000/01/rdf-schema#comment> "H2KG dependency module. Selected source axioms only. Not a complete or equivalent upstream ontology."@en .
+<https://vimilabs.github.io/AIMWORKS/ontology/releases/2.4.0/imports/prov.ttl> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://www.w3.org/ns/prov-o> .
+<https://vimilabs.github.io/AIMWORKS/ontology/releases/2.4.0/imports/prov.ttl> <http://www.w3.org/2002/07/owl#versionInfo> "1" .

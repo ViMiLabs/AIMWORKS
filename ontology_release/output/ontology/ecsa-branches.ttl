@@ -1,0 +1,61 @@
+# An explicit selector must add sh:targetNode to the appropriate shape.
+# A shape name conveys the independently verified scope. No generic class target.
+@prefix p: <https://w3id.org/h2kg/hydrogen-ontology/profile/> .
+@prefix h: <https://w3id.org/h2kg/hydrogen-ontology#> .
+@prefix q: <http://qudt.org/schema/qudt/> .
+@prefix u: <http://qudt.org/vocab/unit/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+p:AbsoluteActiveArea a sh:NodeShape ;
+  sh:class h:ElectrochemicallyActiveSurfaceArea ;
+  sh:property [ sh:path h:normalizedTo ; sh:maxCount 0 ] ;
+  sh:property [ sh:path h:hasQuantityValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:node p:ActiveAreaValue ] ;
+  sh:property [ sh:path ( h:hasQuantityValue [ sh:alternativePath ( q:hasUnit q:unit ) ] ) ; sh:hasValue u:M2 ] .
+
+p:ActiveAreaPerPtMass a sh:NodeShape ;
+  sh:node p:MassSpecificArea ;
+  sh:property [ sh:path ( h:normalizedTo h:ofProperty ) ; sh:class h:PtMass ; sh:not [ sh:class h:CatalystMass ] ; sh:not [ sh:class h:GeometricArea ] ] .
+
+p:ActiveAreaPerCatalystMass a sh:NodeShape ;
+  sh:node p:MassSpecificArea ;
+  sh:property [ sh:path ( h:normalizedTo h:ofProperty ) ; sh:class h:CatalystMass ; sh:not [ sh:class h:PtMass ] ; sh:not [ sh:class h:GeometricArea ] ] .
+
+p:ActiveAreaPerGeometricArea a sh:NodeShape ;
+  sh:node p:NormalizedActiveArea ;
+  sh:property [ sh:path ( h:normalizedTo h:ofProperty ) ; sh:class h:GeometricArea ; sh:not [ sh:class h:PtMass ] ; sh:not [ sh:class h:CatalystMass ] ] ;
+  sh:property [ sh:path ( h:hasQuantityValue [ sh:alternativePath ( q:hasUnit q:unit ) ] ) ; sh:hasValue u:M2-PER-M2 ] .
+
+p:MassSpecificArea a sh:NodeShape ;
+  sh:node p:NormalizedActiveArea ;
+  sh:property [ sh:path ( h:hasQuantityValue [ sh:alternativePath ( q:hasUnit q:unit ) ] ) ; sh:in ( u:M2-PER-GM u:M2-PER-KiloGM ) ] .
+
+p:NormalizedActiveArea a sh:NodeShape ;
+  sh:class h:QuantitativeCharacteristic ;
+  sh:not [ sh:class h:ElectrochemicallyActiveSurfaceArea ] ;
+  sh:property [ sh:path h:hasQuantityValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:node p:ActiveAreaValue ] ;
+  sh:property [ sh:path h:normalizedTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:class h:NormalizationBasis ] ;
+  sh:property [ sh:path ( h:normalizedTo h:ofProperty ) ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+p:ActiveAreaValue a sh:NodeShape ;
+  sh:class q:QuantityValue ;
+  sh:property [ sh:path [ sh:alternativePath ( q:hasUnit q:unit ) ] ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path q:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ;
+                sh:node p:FiniteNumber ] .
+
+# Reject infinities, NaN and their normalized lexical variants. A lexical guard
+# also covers a validator that compares NaN incorrectly. The magnitude bounds
+# apply to doubles only, so large finite integers and decimals stay admissible.
+# Write DBL_MAX as exact integer (2^1024 - 2^971). RDFLib Turtle serialization
+# otherwise rounds an xsd:double bound and drops valid near-limit results.
+p:FiniteNumber a sh:NodeShape ;
+  sh:nodeKind sh:Literal ;
+  sh:or (
+    [ sh:datatype xsd:integer ; sh:pattern "^[+-]?[0-9]+$" ]
+    [ sh:datatype xsd:decimal ; sh:pattern "^[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)$" ]
+    [ sh:datatype xsd:double ;
+      sh:pattern "^[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?$" ;
+      sh:minInclusive "-179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368"^^xsd:integer ;
+      sh:maxInclusive "179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368"^^xsd:integer ]
+  ) ;
+  sh:message "Supply one finite canonical integer, decimal or double. Preserve exceptional source text separately."@en .

@@ -1,0 +1,1728 @@
+{
+  "L001": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Require a carbon material or a centrifuge. Electrical alternating current resolves to neither.",
+    "options": [
+      {
+        "forms": [
+          "AC"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#ActivatedCarbon",
+        "require_binding": false,
+        "role": "Matter",
+        "sense": "activated_carbon_material"
+      },
+      {
+        "forms": [
+          "AC"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#AnalyticalCentrifuge",
+        "require_binding": false,
+        "role": "Instrument",
+        "sense": "analytical_centrifuge_device"
+      }
+    ],
+    "source_cue": "AC"
+  },
+  "L007": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Keep both interval IRIs. Verify start, stop and ramp convention, then require a curated binding for a specific historical IRI.",
+    "options": [
+      {
+        "forms": [
+          "Annealing Duration"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#AnnealingDuration",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "annealing_interval"
+      },
+      {
+        "forms": [
+          "annealing duration"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#AnnealingTime",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "annealing_interval"
+      }
+    ],
+    "source_cue": "Annealing Duration / annealing duration"
+  },
+  "L009": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Keep both interval IRIs. Verify start, stop and ramp convention, then require a curated binding for a specific historical IRI.",
+    "options": [
+      {
+        "forms": [
+          "annealing time"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#AnnealingDuration",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "annealing_interval"
+      },
+      {
+        "forms": [
+          "Annealing Time"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#AnnealingTime",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "annealing_interval"
+      }
+    ],
+    "source_cue": "Annealing Time / annealing time"
+  },
+  "L013": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Preserve AS versus AS %. The fraction requires the initial mixture volume basis.",
+    "options": [
+      {
+        "forms": [
+          "AS"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#ActivatedSludge",
+        "require_binding": false,
+        "role": "Matter",
+        "sense": "activated_sludge_material"
+      },
+      {
+        "forms": [
+          "AS %"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#ActivatedSludgeVolumePercent",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "sludge_inoculum_percentage_of_initial_mixture_volume"
+      }
+    ],
+    "source_cue": "AS / AS %"
+  },
+  "L017": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Keep C–O and C=O as chemically distinct C 1s assignments. Do not select by binding energy alone.",
+    "options": [
+      {
+        "forms": [
+          "C-O peak fraction"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#C1sPeakFraction_C_O",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "xps_c1s_single_bond_component_fraction"
+      },
+      {
+        "forms": [
+          "C=O peak fraction"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#C1sPeakFraction_CeqO",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "xps_c1s_double_bond_component_fraction"
+      }
+    ],
+    "source_cue": "C-O peak fraction / C=O peak fraction"
+  },
+  "L025": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Preserve CC versus Cc. Require a carbon cloth substrate or a cathode capacitance context.",
+    "options": [
+      {
+        "forms": [
+          "CC"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CarbonClothSubstrate",
+        "require_binding": false,
+        "role": "Matter",
+        "sense": "carbon_cloth_support"
+      },
+      {
+        "forms": [
+          "Cc"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CathodeCapacitance",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "cathode_capacitance"
+      }
+    ],
+    "source_cue": "CC / Cc"
+  },
+  "L039": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Distinguish a layer separation from indexed lattice-plane spacing. For lattice spacing, require a curated binding across L098.",
+    "options": [
+      {
+        "forms": [
+          "d-spacing"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#InterlayerSpacing",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "layer_separation"
+      },
+      {
+        "forms": [
+          "d-spacing"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#InterplanarLatticeSpacing",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "indexed_lattice_planes"
+      },
+      {
+        "forms": [
+          "d-spacing"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#InterplanarSpacing",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "indexed_lattice_planes"
+      }
+    ],
+    "source_cue": "d-spacing"
+  },
+  "L041": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Accept a scattering acquisition separately from a device. For hardware, retain both instrument candidates from L042 and L047 until binding.",
+    "options": [
+      {
+        "forms": [
+          "DLS"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#DLSInstrument",
+        "require_binding": true,
+        "role": "Instrument",
+        "sense": "dynamic_light_scattering_device"
+      },
+      {
+        "forms": [
+          "DLS"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#DynamicLightScatteringInstrument",
+        "require_binding": true,
+        "role": "Instrument",
+        "sense": "dynamic_light_scattering_device"
+      },
+      {
+        "forms": [
+          "DLS"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#DynamicLightScatteringMeasurement",
+        "require_binding": false,
+        "role": "Measurement",
+        "sense": "dynamic_light_scattering_acquisition"
+      }
+    ],
+    "source_cue": "DLS"
+  },
+  "L042": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Require a documented light-scattering device. The two instrument IRIs require independent binding, even with a model name. Count a single occurrence once.",
+    "options": [
+      {
+        "forms": [
+          "DLS Instrument"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#DLSInstrument",
+        "require_binding": true,
+        "role": "Instrument",
+        "sense": "dynamic_light_scattering_device"
+      },
+      {
+        "forms": [
+          "DLS instrument"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#DynamicLightScatteringInstrument",
+        "require_binding": true,
+        "role": "Instrument",
+        "sense": "dynamic_light_scattering_device"
+      }
+    ],
+    "source_cue": "DLS Instrument / DLS instrument"
+  },
+  "L044": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Retain both drying interval IRIs. Document ramp and dwell coverage and use an explicit binding to choose between them.",
+    "options": [
+      {
+        "forms": [
+          "Drying Duration"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#DryingDuration",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "drying_interval"
+      },
+      {
+        "forms": [
+          "drying duration"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#DryingTime",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "drying_interval"
+      }
+    ],
+    "source_cue": "Drying Duration / drying duration"
+  },
+  "L046": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Identify the DSC instrument or the calorimetry procedure separately. A plot alone identifies neither occurrence.",
+    "options": [
+      {
+        "forms": [
+          "DSC"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#DifferentialScanningCalorimeter",
+        "require_binding": false,
+        "role": "Instrument",
+        "sense": "dsc_device"
+      },
+      {
+        "forms": [
+          "DSC"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#DifferentialScanningCalorimetryMeasurement",
+        "require_binding": false,
+        "role": "Measurement",
+        "sense": "dsc_acquisition"
+      }
+    ],
+    "source_cue": "DSC"
+  },
+  "L047": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Require a documented light-scattering device. The two instrument IRIs require independent binding, even with a model name. Count a single occurrence once.",
+    "options": [
+      {
+        "forms": [
+          "dynamic light scattering instrument"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#DLSInstrument",
+        "require_binding": true,
+        "role": "Instrument",
+        "sense": "dynamic_light_scattering_device"
+      },
+      {
+        "forms": [
+          "Dynamic Light Scattering Instrument"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#DynamicLightScatteringInstrument",
+        "require_binding": true,
+        "role": "Instrument",
+        "sense": "dynamic_light_scattering_device"
+      }
+    ],
+    "source_cue": "Dynamic Light Scattering Instrument / dynamic light scattering instrument"
+  },
+  "L051": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Require an optical energy context for Eg and an identified glycol for EG. Preserve case and any source subscript.",
+    "options": [
+      {
+        "forms": [
+          "Eg",
+          "E_g"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#BandGapEnergy",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "band_gap_energy"
+      },
+      {
+        "forms": [
+          "EG"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#EthyleneGlycol",
+        "require_binding": false,
+        "role": "Matter",
+        "sense": "ethylene_glycol_material"
+      }
+    ],
+    "source_cue": "EG / Eg"
+  },
+  "L060": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Verify pressure location and operation. If printing and extrusion coincide, require a separate binding for the pressure role.",
+    "options": [
+      {
+        "forms": [
+          "Extrusion Pressure"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#ExtrusionPressure",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "extrusion_drive_pressure"
+      },
+      {
+        "forms": [
+          "extrusion pressure"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#PrintPressure",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "printing_extrusion_drive_pressure"
+      }
+    ],
+    "source_cue": "Extrusion Pressure / extrusion pressure"
+  },
+  "L066": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Treat the dash as typographic. Distinguish a cycle count from a documented durability test. A count alone cannot identify the test.",
+    "options": [
+      {
+        "forms": [
+          "freeze-thaw cycles",
+          "freeze–thaw cycles"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#FreezeThawCycleCount",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "freeze_thaw_count"
+      },
+      {
+        "forms": [
+          "freeze-thaw cycles",
+          "freeze–thaw cycles"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#FreezeThawCyclingDurabilityTest",
+        "require_binding": false,
+        "role": "Process",
+        "sense": "freeze_thaw_durability_protocol"
+      }
+    ],
+    "source_cue": "freeze-thaw cycles / freeze–thaw cycles"
+  },
+  "L069": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "One prime marks storage and two mark loss in oscillatory rheology. Bare G cannot resolve either.",
+    "options": [
+      {
+        "forms": [
+          "G''"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#LossModulus",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "oscillatory_loss_modulus"
+      },
+      {
+        "forms": [
+          "G'"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#StorageModulus",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "oscillatory_storage_modulus"
+      }
+    ],
+    "source_cue": "G' / G''"
+  },
+  "L071": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Preserve the zero index and prime count. Require independent plateau evidence, including the applicable regime.",
+    "options": [
+      {
+        "forms": [
+          "G0″"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#PlateauLossModulus",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "plateau_loss_modulus"
+      },
+      {
+        "forms": [
+          "G0′"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#PlateauStorageModulus",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "plateau_storage_modulus"
+      }
+    ],
+    "source_cue": "G0′ / G0″"
+  },
+  "L075": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Require the gel-permeation device or acquisition. A chromatogram alone identifies neither.",
+    "options": [
+      {
+        "forms": [
+          "GPC"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#GelPermeationChromatographyInstrument",
+        "require_binding": false,
+        "role": "Instrument",
+        "sense": "gel_permeation_device"
+      },
+      {
+        "forms": [
+          "GPC"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#GelPermeationChromatographyMeasurement",
+        "require_binding": false,
+        "role": "Measurement",
+        "sense": "gel_permeation_run"
+      }
+    ],
+    "source_cue": "GPC"
+  },
+  "L085": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Identify the held condition and interval endpoints. Require a curated binding if hold and dwell overlap. Reaction duration is a separate concept.",
+    "options": [
+      {
+        "forms": [
+          "hold time"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#DwellTime",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "identified_hold_interval"
+      },
+      {
+        "forms": [
+          "Hold Time"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#HoldTime",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "identified_hold_interval"
+      }
+    ],
+    "source_cue": "Hold Time / hold time"
+  },
+  "L088": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Identify the ICP device or elemental analysis procedure. Leave detector mode unspecified without direct evidence.",
+    "options": [
+      {
+        "forms": [
+          "ICP"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#ICPElementalAnalysisMeasurement",
+        "require_binding": false,
+        "role": "Measurement",
+        "sense": "icp_elemental_analysis"
+      },
+      {
+        "forms": [
+          "ICP"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#ICPInstrument",
+        "require_binding": false,
+        "role": "Instrument",
+        "sense": "icp_device"
+      }
+    ],
+    "source_cue": "ICP"
+  },
+  "L097": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Keep the general inkjet route separate from the specific drop-on-demand example. Require a binding if scope overlaps.",
+    "options": [
+      {
+        "forms": [
+          "Inkjet Printing"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#InkjetPrinting",
+        "require_binding": false,
+        "role": "Manufacturing",
+        "sense": "general_inkjet_route"
+      },
+      {
+        "forms": [
+          "inkjet printing"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#InkjetPrintingProcess",
+        "require_binding": false,
+        "role": "Manufacturing",
+        "sense": "drop_on_demand_inkjet_route"
+      }
+    ],
+    "source_cue": "Inkjet Printing / inkjet printing"
+  },
+  "L098": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Require indexed lattice-plane separation and a curated binding between the overlapping spacing IRIs. Preserve plane and material evidence.",
+    "options": [
+      {
+        "forms": [
+          "interplanar spacing"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#InterplanarLatticeSpacing",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "indexed_lattice_planes"
+      },
+      {
+        "forms": [
+          "Interplanar Spacing"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#InterplanarSpacing",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "indexed_lattice_planes"
+      }
+    ],
+    "source_cue": "Interplanar Spacing / interplanar spacing"
+  },
+  "L102": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Retain both names for the same chemical identity. Preserve provenance by using a curated identifier for the local record. No automatic equivalence or duplicate material.",
+    "options": [
+      {
+        "forms": [
+          "Isopropanol"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#Isopropanol",
+        "require_binding": true,
+        "role": "Matter",
+        "sense": "propan_2_ol"
+      },
+      {
+        "forms": [
+          "isopropanol"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#IsopropylAlcohol",
+        "require_binding": true,
+        "role": "Matter",
+        "sense": "propan_2_ol"
+      }
+    ],
+    "source_cue": "Isopropanol / isopropanol"
+  },
+  "L103": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Retain both names for the same chemical identity. Preserve provenance by using a curated identifier for the local record. No automatic equivalence or duplicate material.",
+    "options": [
+      {
+        "forms": [
+          "isopropyl alcohol"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#Isopropanol",
+        "require_binding": true,
+        "role": "Matter",
+        "sense": "propan_2_ol"
+      },
+      {
+        "forms": [
+          "Isopropyl Alcohol"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#IsopropylAlcohol",
+        "require_binding": true,
+        "role": "Matter",
+        "sense": "propan_2_ol"
+      }
+    ],
+    "source_cue": "Isopropyl Alcohol / isopropyl alcohol"
+  },
+  "L116": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Use assembly participants and context to distinguish a physical MEA from joining its components. A test-cell installation remains separate.",
+    "options": [
+      {
+        "forms": [
+          "MEA Assembly"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#MEAAssembly",
+        "require_binding": false,
+        "role": "Matter",
+        "sense": "physical_mea"
+      },
+      {
+        "forms": [
+          "MEA assembly"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#MEAAssemblyProcess",
+        "require_binding": false,
+        "role": "Manufacturing",
+        "sense": "mea_joining_event"
+      }
+    ],
+    "source_cue": "MEA Assembly / MEA assembly"
+  },
+  "L133": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Require a defining relation, species and compatible dimensions. Other uses of P stay unresolved.",
+    "options": [
+      {
+        "forms": [
+          "P"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#MethanolPermeability",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "methanol_permeability_relation"
+      },
+      {
+        "forms": [
+          "P"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#VaporPressure",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "equilibrium_vapor_pressure"
+      }
+    ],
+    "source_cue": "P"
+  },
+  "L144": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Distinguish a material distribution from a specific deposited dataset. A property mention cannot establish file provenance.",
+    "options": [
+      {
+        "forms": [
+          "Pore Size Distribution"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#PoreSizeDistribution",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "pore_size_distribution_property"
+      },
+      {
+        "forms": [
+          "pore size distribution"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#PoreSizeDistributionDataset",
+        "require_binding": false,
+        "role": "Data",
+        "sense": "recorded_pore_size_dataset"
+      }
+    ],
+    "source_cue": "Pore Size Distribution / pore size distribution"
+  },
+  "L153": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Require a stated Pt numerator and reference mass. For total catalyst mass verify the more specific scope before binding. A generic fraction has no implied denominator.",
+    "options": [
+      {
+        "forms": [
+          "Pt mass fraction"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CatalystPlatinumMassFraction",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "catalyst_pt_over_named_other_reference_mass"
+      },
+      {
+        "forms": [
+          "Pt mass fraction"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#PtMassFractionInCatalyst",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "pt_over_total_catalyst_mass"
+      }
+    ],
+    "source_cue": "Pt mass fraction"
+  },
+  "L155": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Resolve microbalance hardware separately from the mass-sensitive measurement. A frequency shift is a result.",
+    "options": [
+      {
+        "forms": [
+          "QCM"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#QuartzCrystalMicrobalance",
+        "require_binding": false,
+        "role": "Instrument",
+        "sense": "qcm_device"
+      },
+      {
+        "forms": [
+          "QCM"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#QuartzCrystalMicrobalanceMeasurement",
+        "require_binding": false,
+        "role": "Measurement",
+        "sense": "qcm_acquisition"
+      }
+    ],
+    "source_cue": "QCM"
+  },
+  "L158": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Keep R² as written. Require independent identification of the coefficient of determination and a curated binding. Subscripted resistance or equation numbers are insufficient.",
+    "options": [
+      {
+        "forms": [
+          "R2",
+          "R²"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CoefficientOfDeterminationR2",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "coefficient_of_determination"
+      },
+      {
+        "forms": [
+          "R2",
+          "R²"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#ModelFitR2",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "coefficient_of_determination"
+      }
+    ],
+    "source_cue": "R2 / R²"
+  },
+  "L159": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Retain case and subscript evidence. Require anode resistance with an electrical basis or profilometric roughness with a length basis.",
+    "options": [
+      {
+        "forms": [
+          "RA",
+          "R_A"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#AnodeResistance",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "anode_electrical_resistance"
+      },
+      {
+        "forms": [
+          "Ra",
+          "R_a"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#SurfaceRoughnessRa",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "profile_mean_roughness_height"
+      }
+    ],
+    "source_cue": "RA / Ra"
+  },
+  "L168": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Separate microscope hardware from image acquisition. Require an existing binding for the three procedure IRIs. A cited image cannot prove a new acquisition.",
+    "options": [
+      {
+        "forms": [
+          "SEM"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#SEMImaging",
+        "require_binding": true,
+        "role": "Measurement",
+        "sense": "sem_image_acquisition"
+      },
+      {
+        "forms": [
+          "SEM"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#SEMImagingMeasurement",
+        "require_binding": true,
+        "role": "Measurement",
+        "sense": "sem_image_acquisition"
+      },
+      {
+        "forms": [
+          "SEM"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#SEMInstrument",
+        "require_binding": false,
+        "role": "Instrument",
+        "sense": "scanning_electron_microscope_device"
+      },
+      {
+        "forms": [
+          "SEM"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#ScanningElectronMicroscopyImaging",
+        "require_binding": true,
+        "role": "Measurement",
+        "sense": "sem_image_acquisition"
+      }
+    ],
+    "source_cue": "SEM"
+  },
+  "L170": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Verify image acquisition, then require a curated binding for the three procedure IRIs. Spelling and image count cannot choose the method.",
+    "options": [
+      {
+        "forms": [
+          "SEM Imaging"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#SEMImaging",
+        "require_binding": true,
+        "role": "Measurement",
+        "sense": "sem_image_acquisition"
+      },
+      {
+        "forms": [
+          "SEM imaging"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#SEMImagingMeasurement",
+        "require_binding": true,
+        "role": "Measurement",
+        "sense": "sem_image_acquisition"
+      },
+      {
+        "forms": [
+          "SEM imaging"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#ScanningElectronMicroscopyImaging",
+        "require_binding": true,
+        "role": "Measurement",
+        "sense": "sem_image_acquisition"
+      }
+    ],
+    "source_cue": "SEM Imaging / SEM imaging"
+  },
+  "L175": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Document elapsed versus active pulse time. Retain both duration IRIs and require a curated binding. One interval contributes at most one observation.",
+    "options": [
+      {
+        "forms": [
+          "Sonication Time"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#SonicationTime",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "sonication_interval"
+      },
+      {
+        "forms": [
+          "sonication time"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#UltrasonicationTime",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "sonication_interval"
+      }
+    ],
+    "source_cue": "Sonication Time / sonication time"
+  },
+  "L176": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Record both distance endpoints. Require a binding if a general spray distance and nozzle-to-substrate distance share endpoints.",
+    "options": [
+      {
+        "forms": [
+          "spray distance"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#NozzleToSubstrateDistance",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "nozzle_exit_to_substrate"
+      },
+      {
+        "forms": [
+          "Spray Distance"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#SprayDistance",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "other_documented_spray_endpoints"
+      }
+    ],
+    "source_cue": "Spray Distance / spray distance"
+  },
+  "L185": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Use microscope model or equipment evidence for the device and procedural evidence for acquisition. A cited TEM image cannot establish acquisition.",
+    "options": [
+      {
+        "forms": [
+          "TEM"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#TEMInstrument",
+        "require_binding": false,
+        "role": "Instrument",
+        "sense": "transmission_electron_microscope_device"
+      },
+      {
+        "forms": [
+          "TEM"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#TransmissionElectronMicroscopyImaging",
+        "require_binding": false,
+        "role": "Measurement",
+        "sense": "tem_image_acquisition"
+      }
+    ],
+    "source_cue": "TEM"
+  },
+  "L188": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Identify bath hardware as a single device. Distinguish a documented ink treatment from its hardware. A bath can fall within the broader ultrasonicator category. Require the device binding before selecting a specific IRI.",
+    "options": [
+      {
+        "forms": [
+          "Ultrasonic Bath",
+          "ultrasonic bath"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#InkUltrasonication",
+        "require_binding": false,
+        "role": "Manufacturing",
+        "sense": "ink_sonication_bath_process"
+      },
+      {
+        "forms": [
+          "Ultrasonic Bath"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#UltrasonicBath",
+        "require_binding": true,
+        "role": "Instrument",
+        "sense": "ultrasonic_bath_device"
+      },
+      {
+        "forms": [
+          "ultrasonic bath"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#Ultrasonicator",
+        "require_binding": true,
+        "role": "Instrument",
+        "sense": "ultrasonic_bath_device"
+      }
+    ],
+    "source_cue": "Ultrasonic Bath / ultrasonic bath"
+  },
+  "L190": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Document elapsed versus active pulse time. Retain both duration IRIs and require a curated binding. One interval contributes at most one observation.",
+    "options": [
+      {
+        "forms": [
+          "ultrasonication time"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#SonicationTime",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "sonication_interval"
+      },
+      {
+        "forms": [
+          "Ultrasonication Time"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#UltrasonicationTime",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "sonication_interval"
+      }
+    ],
+    "source_cue": "Ultrasonication Time / ultrasonication time"
+  },
+  "L191": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Preserve lamp-on and elapsed interval evidence. Keep both exposure-related IRIs and require a curated binding where the intervals coincide.",
+    "options": [
+      {
+        "forms": [
+          "UV Exposure Time"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#UVExposureTime",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "uv_exposure_interval"
+      },
+      {
+        "forms": [
+          "UV exposure time"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#UVIrradiationTime",
+        "require_binding": true,
+        "role": "Characteristic",
+        "sense": "uv_exposure_interval"
+      }
+    ],
+    "source_cue": "UV Exposure Time / UV exposure time"
+  },
+  "L192": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Confirm spectrophotometry and require an independent equipment binding. A generic spectrometer or a particular polymer experiment cannot distinguish the two IRIs.",
+    "options": [
+      {
+        "forms": [
+          "UV-Vis spectrometer",
+          "UV–vis spectrometer"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#UVVisSpectrophotometer",
+        "require_binding": true,
+        "role": "Instrument",
+        "sense": "uv_visible_spectrophotometer"
+      },
+      {
+        "forms": [
+          "UV-Vis spectrometer",
+          "UV–vis spectrometer"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#UVVisibleSpectrophotometer",
+        "require_binding": true,
+        "role": "Instrument",
+        "sense": "uv_visible_spectrophotometer"
+      }
+    ],
+    "source_cue": "UV-Vis spectrometer / UV–vis spectrometer"
+  },
+  "L193": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Confirm spectrophotometry and require an independent equipment binding. A generic spectrometer or a particular polymer experiment cannot distinguish the two IRIs.",
+    "options": [
+      {
+        "forms": [
+          "UV Vis Spectrophotometer",
+          "UV–Vis spectrophotometer"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#UVVisSpectrophotometer",
+        "require_binding": true,
+        "role": "Instrument",
+        "sense": "uv_visible_spectrophotometer"
+      },
+      {
+        "forms": [
+          "UV Vis Spectrophotometer",
+          "UV–Vis spectrophotometer"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#UVVisibleSpectrophotometer",
+        "require_binding": true,
+        "role": "Instrument",
+        "sense": "uv_visible_spectrophotometer"
+      }
+    ],
+    "source_cue": "UV Vis Spectrophotometer / UV–Vis spectrophotometer"
+  },
+  "L196": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Respect the percentage sign. Absolute cell-voltage loss requires a potential unit. A percentage requires a baseline and declared convention.",
+    "options": [
+      {
+        "forms": [
+          "voltage loss"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CellVoltageLoss",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "absolute_cell_voltage_drop"
+      },
+      {
+        "forms": [
+          "voltage loss %"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CellVoltageLossPercent",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "relative_cell_voltage_drop_percent_with_baseline"
+      }
+    ],
+    "source_cue": "voltage loss / voltage loss %"
+  },
+  "L197": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Require the colloidal stability ratio or the impedance relation and coefficient units. A watt symbol is a unit only.",
+    "options": [
+      {
+        "forms": [
+          "W"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#StabilityRatio",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "colloidal_stability_ratio"
+      },
+      {
+        "forms": [
+          "W"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#WarburgCoefficient",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "warburg_coefficient_with_impedance_relation"
+      }
+    ],
+    "source_cue": "W"
+  },
+  "L200": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Separate a CT acquisition from the instrument or reconstruction. Verify the acquisition and require a curated binding for the two process IRIs. Do not infer the source technology.",
+    "options": [
+      {
+        "forms": [
+          "X-ray computed tomography",
+          "x-ray computed tomography"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#XRayCTInstrument",
+        "require_binding": false,
+        "role": "Instrument",
+        "sense": "xray_ct_device"
+      },
+      {
+        "forms": [
+          "X-ray computed tomography"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#XRayComputedTomographyImaging",
+        "require_binding": true,
+        "role": "Measurement",
+        "sense": "xray_tomography_acquisition"
+      },
+      {
+        "forms": [
+          "x-ray computed tomography"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#XRayComputedTomographyMeasurement",
+        "require_binding": true,
+        "role": "Measurement",
+        "sense": "xray_tomography_acquisition"
+      }
+    ],
+    "source_cue": "X-ray computed tomography / x-ray computed tomography"
+  },
+  "L201": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Separate a CT acquisition from the instrument or reconstruction. Verify the acquisition and require a curated binding for the two process IRIs. Do not infer the source technology.",
+    "options": [
+      {
+        "forms": [
+          "X-ray CT"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#XRayCTInstrument",
+        "require_binding": false,
+        "role": "Instrument",
+        "sense": "xray_ct_device"
+      },
+      {
+        "forms": [
+          "X-ray CT"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#XRayComputedTomographyImaging",
+        "require_binding": true,
+        "role": "Measurement",
+        "sense": "xray_tomography_acquisition"
+      },
+      {
+        "forms": [
+          "X-ray CT"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#XRayComputedTomographyMeasurement",
+        "require_binding": true,
+        "role": "Measurement",
+        "sense": "xray_tomography_acquisition"
+      }
+    ],
+    "source_cue": "X-ray CT"
+  },
+  "L202": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Separate a CT acquisition from the instrument or reconstruction. Verify the acquisition and require a curated binding for the two process IRIs. Do not infer the source technology.",
+    "options": [
+      {
+        "forms": [
+          "X-ray tomography"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#XRayCTInstrument",
+        "require_binding": false,
+        "role": "Instrument",
+        "sense": "xray_ct_device"
+      },
+      {
+        "forms": [
+          "X-ray tomography"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#XRayComputedTomographyImaging",
+        "require_binding": true,
+        "role": "Measurement",
+        "sense": "xray_tomography_acquisition"
+      },
+      {
+        "forms": [
+          "X-ray tomography"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#XRayComputedTomographyMeasurement",
+        "require_binding": true,
+        "role": "Measurement",
+        "sense": "xray_tomography_acquisition"
+      }
+    ],
+    "source_cue": "X-ray tomography"
+  },
+  "V01": {
+    "action": "keep-absent",
+    "decision": "Accept",
+    "note": "Keep the former alias absent on BETSurfaceAreaOctaneAdsorption. Require an octane BET isotherm result or a documented octane BET acquisition. A bare BET mention cannot select an octane-specific term. Route a documented general model analysis or specific area to the corresponding generic class.",
+    "options": [
+      {
+        "forms": [
+          "BET"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#BETSpecificSurfaceArea",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "bet_specific_surface_area"
+      },
+      {
+        "forms": [
+          "BET"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#BETSurfaceAreaAnalysis",
+        "require_binding": false,
+        "role": "Process",
+        "sense": "bet_model_analysis"
+      },
+      {
+        "forms": [
+          "BET"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#BETSurfaceAreaOctaneAdsorption",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "octane_bet_specific_area"
+      },
+      {
+        "forms": [
+          "BET"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#OctaneAdsorptionBETMeasurement",
+        "require_binding": false,
+        "role": "Measurement",
+        "sense": "octane_bet_acquisition"
+      }
+    ],
+    "source_cue": "BET"
+  },
+  "V02": {
+    "action": "suppress-exact-alias",
+    "decision": "Revise",
+    "note": "Remove only the English alternative label “BET” on OctaneAdsorptionBETMeasurement from global search. Require an octane BET isotherm result or a documented octane BET acquisition. A bare BET mention cannot select an octane-specific term. Route a documented general model analysis or specific area to the corresponding generic class.",
+    "options": [
+      {
+        "forms": [
+          "BET"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#BETSpecificSurfaceArea",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "bet_specific_surface_area"
+      },
+      {
+        "forms": [
+          "BET"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#BETSurfaceAreaAnalysis",
+        "require_binding": false,
+        "role": "Process",
+        "sense": "bet_model_analysis"
+      },
+      {
+        "forms": [
+          "BET"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#BETSurfaceAreaOctaneAdsorption",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "octane_bet_specific_area"
+      },
+      {
+        "forms": [
+          "BET"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#OctaneAdsorptionBETMeasurement",
+        "require_binding": false,
+        "role": "Measurement",
+        "sense": "octane_bet_acquisition"
+      }
+    ],
+    "source_cue": "BET"
+  },
+  "V03": {
+    "action": "keep-absent",
+    "decision": "Accept",
+    "note": "Keep the former alias absent on CyclicVoltammetry. Require a record of CV data to identify the dataset, or explicit procedural evidence to identify acquisition. A plot citation on its own qualifies neither.",
+    "options": [
+      {
+        "forms": [
+          "cyclic voltammogram"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CyclicVoltammetry",
+        "require_binding": false,
+        "role": "Measurement",
+        "sense": "cv_acquisition"
+      },
+      {
+        "forms": [
+          "cyclic voltammogram"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CyclicVoltammogramDataset",
+        "require_binding": false,
+        "role": "Data",
+        "sense": "recorded_cv_trace"
+      }
+    ],
+    "source_cue": "cyclic voltammogram"
+  },
+  "V04": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Retain the current label on CyclicVoltammogramDataset. Require a record of CV data to identify the dataset, or explicit procedural evidence to identify acquisition. A plot citation on its own qualifies neither.",
+    "options": [
+      {
+        "forms": [
+          "cyclic voltammogram"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CyclicVoltammetry",
+        "require_binding": false,
+        "role": "Measurement",
+        "sense": "cv_acquisition"
+      },
+      {
+        "forms": [
+          "cyclic voltammogram"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CyclicVoltammogramDataset",
+        "require_binding": false,
+        "role": "Data",
+        "sense": "recorded_cv_trace"
+      }
+    ],
+    "source_cue": "cyclic voltammogram"
+  },
+  "V05": {
+    "action": "keep-absent",
+    "decision": "Accept",
+    "note": "Keep the former alias absent on CyclicVoltammetry. Require a record of CV data to identify the dataset, or explicit procedural evidence to identify acquisition. A plot citation on its own qualifies neither.",
+    "options": [
+      {
+        "forms": [
+          "cyclic voltammograms"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CyclicVoltammetry",
+        "require_binding": false,
+        "role": "Measurement",
+        "sense": "cv_acquisition"
+      },
+      {
+        "forms": [
+          "cyclic voltammograms"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CyclicVoltammogramDataset",
+        "require_binding": false,
+        "role": "Data",
+        "sense": "recorded_cv_trace"
+      }
+    ],
+    "source_cue": "cyclic voltammograms"
+  },
+  "V06": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Retain the current label on CyclicVoltammogramDataset. Require a record of CV data to identify the dataset, or explicit procedural evidence to identify acquisition. A plot citation on its own qualifies neither.",
+    "options": [
+      {
+        "forms": [
+          "cyclic voltammograms"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CyclicVoltammetry",
+        "require_binding": false,
+        "role": "Measurement",
+        "sense": "cv_acquisition"
+      },
+      {
+        "forms": [
+          "cyclic voltammograms"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CyclicVoltammogramDataset",
+        "require_binding": false,
+        "role": "Data",
+        "sense": "recorded_cv_trace"
+      }
+    ],
+    "source_cue": "cyclic voltammograms"
+  },
+  "V07": {
+    "action": "keep-absent",
+    "decision": "Accept",
+    "note": "Keep the former alias absent on CellActiveArea. Identify a geometric footprint separately from the intended active area of a specific cell. Numerical equality supplies no identity.",
+    "options": [
+      {
+        "forms": [
+          "geometric area"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CellActiveArea",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "configured_cell_active_area"
+      },
+      {
+        "forms": [
+          "Geometric Area"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#GeometricArea",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "geometric_footprint"
+      }
+    ],
+    "source_cue": "geometric area"
+  },
+  "V08": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Retain the current label on GeometricArea. Identify a geometric footprint separately from the intended active area of a specific cell. Numerical equality supplies no identity.",
+    "options": [
+      {
+        "forms": [
+          "geometric area"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CellActiveArea",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "configured_cell_active_area"
+      },
+      {
+        "forms": [
+          "Geometric Area"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#GeometricArea",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "geometric_footprint"
+      }
+    ],
+    "source_cue": "Geometric Area"
+  },
+  "V09": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Retain the current label on MeanParticleSize. Use a material-specific size only with evidence of a Pt particle population. Preserve the averaging definition independently.",
+    "options": [
+      {
+        "forms": [
+          "Mean Particle Size"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#MeanParticleSize",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "mean_particle_size_unspecialized"
+      },
+      {
+        "forms": [
+          "mean particle size"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#PtParticleSize",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "identified_pt_particle_size_mean"
+      }
+    ],
+    "source_cue": "Mean Particle Size"
+  },
+  "V10": {
+    "action": "keep-absent",
+    "decision": "Accept",
+    "note": "Keep the former alias absent on PtParticleSize. Use a material-specific size only with evidence of a Pt particle population. Preserve the averaging definition independently.",
+    "options": [
+      {
+        "forms": [
+          "Mean Particle Size"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#MeanParticleSize",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "mean_particle_size_unspecialized"
+      },
+      {
+        "forms": [
+          "mean particle size"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#PtParticleSize",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "identified_pt_particle_size_mean"
+      }
+    ],
+    "source_cue": "mean particle size"
+  },
+  "V11": {
+    "action": "suppress-exact-alias",
+    "decision": "Revise",
+    "note": "Remove only the English alternative label “porous carbon” on CarbonSupport from global search. Require evidence of the support function. Add mesopore qualification only where the material and pore classification are documented.",
+    "options": [
+      {
+        "forms": [
+          "porous carbon"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CarbonSupport",
+        "require_binding": false,
+        "role": "Matter",
+        "sense": "carbon_support_function"
+      },
+      {
+        "forms": [
+          "porous carbon"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#MesoporousCarbonSupport",
+        "require_binding": false,
+        "role": "Matter",
+        "sense": "mesoporous_carbon_support_function"
+      }
+    ],
+    "source_cue": "porous carbon"
+  },
+  "V12": {
+    "action": "keep-absent",
+    "decision": "Accept",
+    "note": "Keep the former alias absent on MesoporousCarbonSupport. Require evidence of the support function. Add mesopore qualification only where the material and pore classification are documented.",
+    "options": [
+      {
+        "forms": [
+          "porous carbon"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#CarbonSupport",
+        "require_binding": false,
+        "role": "Matter",
+        "sense": "carbon_support_function"
+      },
+      {
+        "forms": [
+          "porous carbon"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#MesoporousCarbonSupport",
+        "require_binding": false,
+        "role": "Matter",
+        "sense": "mesoporous_carbon_support_function"
+      }
+    ],
+    "source_cue": "porous carbon"
+  },
+  "V13": {
+    "action": "keep-scoped",
+    "decision": "Accept",
+    "note": "Retain the current label on PtUtilization. Distinguish the Pt utilization fraction from the act of calculating it. Verify the matching active and physical area bases.",
+    "options": [
+      {
+        "forms": [
+          "Pt Utilization"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#PtUtilization",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "pt_utilization_fraction"
+      },
+      {
+        "forms": [
+          "Pt utilization"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#PtUtilizationCalculation",
+        "require_binding": false,
+        "role": "Process",
+        "sense": "pt_utilization_analysis"
+      }
+    ],
+    "source_cue": "Pt Utilization"
+  },
+  "V14": {
+    "action": "keep-absent",
+    "decision": "Accept",
+    "note": "Keep the former alias absent on PtUtilizationCalculation. Distinguish the Pt utilization fraction from the act of calculating it. Verify the matching active and physical area bases.",
+    "options": [
+      {
+        "forms": [
+          "Pt Utilization"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#PtUtilization",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "pt_utilization_fraction"
+      },
+      {
+        "forms": [
+          "Pt utilization"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#PtUtilizationCalculation",
+        "require_binding": false,
+        "role": "Process",
+        "sense": "pt_utilization_analysis"
+      }
+    ],
+    "source_cue": "Pt utilization"
+  },
+  "V15": {
+    "action": "keep-absent",
+    "decision": "Accept",
+    "note": "Keep the former alias absent on TheoreticalMetalSurfaceArea. Keep theoretical metal surface area outside bare SA lookup. Distinguish model-based specific area, ECSA-normalized 0.9 V iR-free activity and areal roughness Sa.",
+    "options": [
+      {
+        "forms": [
+          "SA"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#SpecificAreaActivityAt0p9V",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "ecsa_normalized_activity_at_0_9_v_ir_free"
+      },
+      {
+        "forms": [
+          "Sa",
+          "S_a"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#SurfaceRoughnessSa",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "areal_mean_roughness_height"
+      },
+      {
+        "forms": [
+          "SA"
+        ],
+        "iri": "https://w3id.org/h2kg/hydrogen-ontology#TheoreticalMetalSurfaceArea",
+        "require_binding": false,
+        "role": "Characteristic",
+        "sense": "theoretical_specific_metal_area_from_model"
+      }
+    ],
+    "source_cue": "SA"
+  }
+}

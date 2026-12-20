@@ -1,0 +1,105 @@
+{
+  "changed_semantics": [
+    "Preserve PROV Activity/Entity disjointness and use/generation roles, domains, ranges and generation inverse.",
+    "Preserve selected QUDT quantity and unit hierarchy, unit restrictions, and numericValue declaration. No NumericUnion datatype range or complete schema.",
+    "Omit other upstream axioms, including QUDT Concept metadata restrictions, transitive DTYPE/VAEM/SKOS imports, general inference and unselected PROV relationships.",
+    "H2KG retains explicit SKOS declarations. No inferred transitive SKOS mappings. Unit IRIs and quantity kinds still need evidence and the pinned vocabulary validation."
+  ],
+  "full_upstream_equivalence": false,
+  "id": "h2kg-external-signature/1",
+  "modules": {
+    "https://vimilabs.github.io/AIMWORKS/ontology/releases/2.4.0/imports/prov.ttl": {
+      "imports": [],
+      "path": "prov.ttl",
+      "sha256": "9ab017f63f99c5989dc15c639c9272772012e6412f66be6e83653bab6ae94dac"
+    },
+    "https://vimilabs.github.io/AIMWORKS/ontology/releases/2.4.0/imports/qudt.ttl": {
+      "imports": [],
+      "path": "qudt.ttl",
+      "sha256": "eda8a85d42fa37b4a9d8da2d7bf718fb9c4501e00522957b664813ce1d6e2999"
+    }
+  },
+  "original_sources": {
+    "http://qudt.org/2.1/schema/qudt": {
+      "contract_module": "https://vimilabs.github.io/AIMWORKS/ontology/releases/2.4.0/imports/qudt.ttl",
+      "declared_ontology_iris": [
+        "http://qudt.org/2.1/schema/qudt"
+      ],
+      "file": "qudt.ttl",
+      "omitted_source_triples": 2399,
+      "rc2_import_of_original": false,
+      "selected_source_triples": 35,
+      "sha256": "ffbf6d41a8f781ce1566d35cdb8084b573c0950af109915a4ed340b03834822c",
+      "triples": 2434,
+      "upstream_imports": [
+        "http://www.linkedmodel.org/schema/dtype",
+        "http://www.linkedmodel.org/schema/vaem",
+        "http://www.w3.org/2004/02/skos/core"
+      ]
+    },
+    "http://www.linkedmodel.org/schema/dtype": {
+      "declared_ontology_iris": [
+        "http://www.linkedmodel.org/schema/dtype"
+      ],
+      "file": "dtype.rdf",
+      "omitted_source_triples": 253,
+      "rc2_import_of_original": false,
+      "selected_source_triples": 0,
+      "sha256": "361e931328660f0c982274d4097de93a16872bc007093974d75bb1c7778a6e78",
+      "triples": 253,
+      "upstream_imports": [
+        "http://www.linkedmodel.org/schema/vaem"
+      ]
+    },
+    "http://www.linkedmodel.org/schema/vaem": {
+      "declared_ontology_iris": [
+        "http://www.linkedmodel.org/schema/vaem"
+      ],
+      "file": "vaem.rdf",
+      "omitted_source_triples": 564,
+      "rc2_import_of_original": false,
+      "selected_source_triples": 0,
+      "sha256": "b2f19510a089aeee23b7773b7f619fe06f05e6e4185f250a0829df1d8d9cf62c",
+      "triples": 564,
+      "upstream_imports": []
+    },
+    "http://www.w3.org/2004/02/skos/core": {
+      "declared_ontology_iris": [
+        "http://www.w3.org/2004/02/skos/core"
+      ],
+      "file": "skos.rdf",
+      "omitted_source_triples": 252,
+      "rc2_import_of_original": false,
+      "selected_source_triples": 0,
+      "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+      "triples": 252,
+      "upstream_imports": []
+    },
+    "https://www.w3.org/ns/prov-o": {
+      "contract_module": "https://vimilabs.github.io/AIMWORKS/ontology/releases/2.4.0/imports/prov.ttl",
+      "declared_ontology_iris": [
+        "http://www.w3.org/ns/prov#",
+        "http://www.w3.org/ns/prov-o#"
+      ],
+      "file": "prov-o.ttl",
+      "omitted_source_triples": 1132,
+      "rc2_import_of_original": false,
+      "selected_source_triples": 14,
+      "sha256": "7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96",
+      "triples": 1146,
+      "upstream_imports": []
+    }
+  },
+  "release_allowed": false,
+  "source_aliases": {
+    "https://www.w3.org/ns/prov-o": {
+      "declared_iris": [
+        "http://www.w3.org/ns/prov#",
+        "http://www.w3.org/ns/prov-o#"
+      ],
+      "file": "prov-o.ttl",
+      "scope": "RC1 regression and derivation only. No owl:sameAs assertion.",
+      "sha256": "7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96"
+    }
+  }
+}

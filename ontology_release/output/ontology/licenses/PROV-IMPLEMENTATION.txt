@@ -1,0 +1,14 @@
+H2KG provenance runtime support
+
+This file accompanies the H2KG implementation software; the applicable W3C Document License is reproduced in the import itself and in licenses/W3C.txt in the distribution.
+Original specification: PROV-O: The PROV Ontology, W3C Recommendation 30 April 2013, https://www.w3.org/TR/2013/REC-prov-o-20130430/
+Original vocabulary: https://www.w3.org/ns/prov-o.ttl
+Upstream SHA-256: 7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96
+
+imports/prov.ttl is a partial, executable rule resource for the adjacent verify.py and compatible OWL software. With the provided catalog the same resource runs offline. Its public import IRI lets an OWL loader obtain the identical bytes without a local catalog. Neither the file nor its use defines a replacement vocabulary, an extension to PROV conformance requirements or a new technical specification. Refer to the W3C Recommendation for the specification. Omitted statements must not be interpreted as negative assertions.
+
+The software uses unchanged domain/range, inverse and disjointness axioms to type input and output data and their producing activity, to infer inverse generation and to reject an activity that is also its own data entity. The file adds its own four local header statements. To test: run python verify.py in the extracted versioned download with RDFLib installed.
+
+W3C Document License implementation provision: https://www.w3.org/copyright/document-license-2023/
+Earlier license availability: https://lists.w3.org/Archives/Public/spec-prod/2015JanMar/0001.html
+This use does not depend on a separate software-license grant for RDF. No right to publish derivatives for use as technical specifications is granted. Retain source, status, copyright, implementation notices and license terms. No W3C endorsement.
