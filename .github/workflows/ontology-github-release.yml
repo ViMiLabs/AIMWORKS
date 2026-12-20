@@ -1,162 +1,26 @@
 name: Ontology GitHub Release
-
-on:
-  workflow_dispatch:
-    inputs:
-      tag_name:
-        description: Optional release tag name. Defaults to v<ontology version>.
-        required: false
-        type: string
-      target_ref:
-        description: Branch or commit to release when manually triggered.
-        required: false
-        default: main
-        type: string
+"on":
   push:
-    tags:
-      - "v*"
-
-permissions:
-  contents: write
-
+    tags: ['v2.4.0']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: release-h2kg-240
+  cancel-in-progress: false
 jobs:
   release:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ontology_release
+    if: github.repository == 'ViMiLabs/AIMWORKS' && github.ref == 'refs/tags/v2.4.0'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.target_ref || github.ref }}
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.11"
-      - name: Install dependencies
-        run: |
-          python -m pip install -r requirements.txt
-          python -m pip install -e .
-      - name: Run tests
-        run: python -m pytest
-      - name: Build ontology release
-        run: python -m aimworks_ontology_release.cli --project-root . run --input input/current_ontology.jsonld --rewrite --split --build-docs --build-release --fair-check
-      - name: Resolve release metadata
-        id: meta
-        shell: bash
-        run: |
-          VERSION=$(python - <<'PY'
-          import yaml
-          from pathlib import Path
-          cfg = yaml.safe_load(Path("config/release_profile.yaml").read_text(encoding="utf-8"))
-          version = cfg.get("project", {}).get("version") or cfg.get("release", {}).get("version")
-          if not version:
-              raise KeyError("Ontology version is missing from project.version and release.version")
-          print(version)
-          PY
-          )
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TAG="${{ inputs.tag_name }}"
-            TARGET="${{ inputs.target_ref }}"
-            if [ -z "$TAG" ]; then
-              TAG="v${VERSION}"
-            fi
-          else
-            TAG="${{ github.ref_name }}"
-            TARGET="${{ github.sha }}"
-          fi
-          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
-          echo "target=${TARGET}" >> "$GITHUB_OUTPUT"
-      - name: Prepare release assets
-        shell: bash
-        run: |
-          python - <<'PY'
-          import json
-          import shutil
-          from pathlib import Path
-
-          root = Path(".")
-          version = "${{ steps.meta.outputs.version }}"
-          assets = root / "release-assets"
-          if assets.exists():
-              shutil.rmtree(assets)
-          assets.mkdir(parents=True, exist_ok=True)
-
-          site_root = root / "output" / "docs"
-          if not site_root.exists():
-              site_root = root / "output" / "publication"
-          if not site_root.exists():
-              raise FileNotFoundError("Generated documentation site is missing from output/docs and output/publication")
-
-          shutil.make_archive(str(assets / f"h2kg-publication-site-{version}"), "zip", root_dir=site_root)
-          shutil.make_archive(str(assets / f"h2kg-release-bundle-{version}"), "zip", root_dir=root / "output" / "release_bundle")
-
-          copied = []
-          for slug in ("pemfc", "pemwe"):
-              publication_root = site_root / slug
-              release_files = [
-                  ("source/asserted.ttl", f"h2kg-{slug}-asserted-{version}.ttl"),
-                  ("source/asserted.jsonld", f"h2kg-{slug}-asserted-{version}.jsonld"),
-                  ("inferred/full_inferred.ttl", f"h2kg-{slug}-full-inferred-{version}.ttl"),
-                  ("context/context.jsonld", f"h2kg-{slug}-context-{version}.jsonld"),
-                  ("source/catalog-v001.xml", f"h2kg-{slug}-catalog-v001-{version}.xml"),
-              ]
-              for relative_path, asset_name in release_files:
-                  source = publication_root / relative_path
-                  if source.exists():
-                      shutil.copy2(source, assets / asset_name)
-                      copied.append(asset_name)
-
-          decode_root = root / "output" / "decode"
-          for source_name, asset_name in (
-              ("decode-h2kg-aligned-ontology.ttl", f"decode-h2kg-aligned-ontology-{version}.ttl"),
-              ("decode-h2kg-aligned-ontology.jsonld", f"decode-h2kg-aligned-ontology-{version}.jsonld"),
-              ("decode_ontology_validation_report.json", f"decode-ontology-validation-{version}.json"),
-          ):
-              source = decode_root / source_name
-              if source.exists():
-                  shutil.copy2(source, assets / asset_name)
-                  copied.append(asset_name)
-
-          manifest = {
-              "version": version,
-              "assets": sorted(item.name for item in assets.iterdir() if item.is_file()),
-          }
-          (assets / "release-assets.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-          notes = "\n".join(
-              [
-                  f"# H2KG Ontology Release {version}",
-                  "",
-                  "This GitHub Release publishes the generated AIMWORKS ontology assets for the current H2KG multi-profile release.",
-                  "",
-                  "Included asset groups:",
-                  "- publication-site ZIP for the deployable static ontology portal",
-                  "- multi-profile release-bundle ZIP for archival and downstream automation",
-                  "- per-profile asserted TTL/JSON-LD, full inferred TTL, context JSON-LD, and catalog-v001.xml files",
-                  "",
-                  "Profiles included: PEMFC and PEMWE.",
-                  "The release also includes the H2KG-aligned DECODE workflow ontology in Turtle and JSON-LD.",
-                  "",
-                  "Generated automatically from the AIMWORKS ontology release pipeline.",
-              ]
-          )
-          (assets / "RELEASE_NOTES.md").write_text(notes + "\n", encoding="utf-8")
-          PY
-      - name: Upload release assets artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ontology-github-release-assets
-          path: ontology_release/release-assets
-      - name: Create or update GitHub Release
+          persist-credentials: false
+          sparse-checkout: |
+            pages-distributions
+            ontology_release/output/ontology
+      - name: Verify the tag, stage and check draft assets, publish and read back
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          TAG="${{ steps.meta.outputs.tag }}"
-          TITLE="H2KG ontology release ${{ steps.meta.outputs.version }}"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" release-assets/* --clobber
-            gh release edit "$TAG" --title "$TITLE" --notes-file release-assets/RELEASE_NOTES.md
-          else
-            gh release create "$TAG" release-assets/* --title "$TITLE" --notes-file release-assets/RELEASE_NOTES.md --target "${{ steps.meta.outputs.target }}"
-          fi
+        run: python3 pages-distributions/publish_240.py
