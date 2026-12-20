@@ -9,7 +9,7 @@ name: H2KG controlled publication
         description: Reviewed operation
         required: true
         type: choice
-        options: [publish, rollback]
+        options: [publish, rollback, legacy]
       approved_sha256:
         description: Exact authorized ZIP SHA-256
         required: true
@@ -28,14 +28,17 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          sparse-checkout: pages-distributions
+          sparse-checkout: |
+            pages-distributions
+            ontology_release/src/aimworks_ontology_release
       - name: Validate authorized archive and stage immutable files
         env:
           ACTION: ${{ github.event_name == 'push' && 'publish' || inputs.action }}
-          PIN: ${{ github.event_name == 'push' && '44f90f0c3203eea122d296558022245b028061f7d3ac5adc903494c60c260e51' || inputs.approved_sha256 }}
+          PIN: ${{ github.event_name == 'push' && '8c08492034c05e4bc0f78d30659200ff79fad857fdc472200f2d4b02f8196800' || inputs.approved_sha256 }}
         run: |
           set -eu
           python3 -c 'import json,os,sys; p=json.load(open("pages-distributions/pins.json"))[os.environ["ACTION"]]; sys.exit(0 if p["sha256"] == os.environ["PIN"] else 1)'
+          if [ "$ACTION" = publish ]; then python3 pages-distributions/test_website.py; fi
           python3 pages-distributions/pack_pages.py "$ACTION"
           mkdir verified-site
           tar -xf artifact.tar -C verified-site

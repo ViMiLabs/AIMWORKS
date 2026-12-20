@@ -4,7 +4,7 @@ import json, io, zipfile, tarfile, sys, stat, hashlib
 def require(test,reason):
     if not test:raise ValueError(reason)
 def pack(mode,root,dest):
-    require(mode in ('publish','rollback'),'unsupported action')
+    require(mode in ('publish','rollback','legacy'),'unsupported action')
     record=json.loads((root/'pins.json').read_bytes())[mode]
     path=root/record['file']
     require(path.parent==root and hashlib.sha256(path.read_bytes()).hexdigest()==record['sha256'],'archive pin')

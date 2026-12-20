@@ -425,7 +425,7 @@ def _modernize_legacy_profile_content(output_dir: Path, project: dict[str, Any])
         "FAIR, EMMO-aligned documentation": "Domain-specific H2KG documentation",
         "H₂KG stays in the EMMO universe and remains focused on hydrogen electrochemical systems, especially PEMFC and PEMWE application profiles.": "H₂KG uses its own stable namespace and remains focused on hydrogen electrochemical systems, including PEMFC and PEMWE application profiles.",
         "Conservative alignment of generic scientific and electrochemistry concepts to EMMO, ECHO, QUDT, ChEBI, PROV-O, and Dublin Core Terms.": "Foundational reuse of QUDT and PROV-O, with external semantic alignments published separately.",
-        "No. H₂KG reuses and aligns to those ontologies. Local terms are preserved for PEMFC catalyst-layer concepts that are not safely covered elsewhere.": "No. H₂KG imports QUDT and PROV-O and publishes separate external alignment evidence. Local terms are retained for hydrogen-electrochemistry concepts not safely covered elsewhere.",
+        "No. H₂KG reuses and aligns to those ontologies. Local terms are preserved for PEMFC catalyst-layer concepts that are not safely covered elsewhere.": "No. H₂KG uses QUDT and PROV-O and publishes separate external alignment evidence. Local terms are retained for hydrogen-electrochemistry concepts not safely covered elsewhere.",
         "PEMFC remains an EMMO-based domain ontology. Local H₂KG terms are kept only where the imported EMMO and EMMO-based domains do not safely cover the intended hydrogen/PEMFC semantics.": "The PEMFC portal is a focused profile of the H₂KG domain ontology. EMMO correspondences are published as external alignment evidence rather than logical imports.",
         "PEMWE remains an EMMO-based domain ontology. Local H₂KG terms are kept only where the imported EMMO and EMMO-based domains do not safely cover the intended hydrogen/PEMFC semantics.": "The PEMWE portal is a focused profile of the H₂KG domain ontology. EMMO correspondences are published as external alignment evidence rather than logical imports.",
         "<h3>EMMO Universe</h3><p>The release stays in the EMMO universe by reusing EMMO core and selected EMMO-based domain ontologies as imports, while keeping H₂KG-local terms narrow and application-specific.</p>": "<h3>External alignment</h3><p>The canonical taxonomy imports only QUDT and PROV-O. EMMO and domain ontologies are linked through separate mappings where scientifically justified.</p>",
@@ -434,13 +434,9 @@ def _modernize_legacy_profile_content(output_dir: Path, project: dict[str, Any])
         "Reuse EMMO and relevant EMMO-based domains first; only keep H₂KG-local terms where the external semantics are not specific enough.": "Reuse established external concepts through explicit mappings; retain H₂KG-local terms where external semantics are not specific enough.",
         "EMMO-aligned ontology": "domain-specific ontology",
         "EMMO-aligned": "domain-specific",
-        "domain-review-required": "approved",
-        "pending-domain-review": "approved",
-        "release candidate": "release",
-        "release-candidate": "release",
         "ontology\\schema.ttl": "ontology\\core_schema.ttl",
         "ontology/schema.ttl": "ontology/core_schema.ttl",
-        "2026.3.0": str(project.get("version", "2.3.1")),
+        "2026.3.0": str(project.get("version") or "2026.3.0"),
         "Electrochemistry Research Group": creator_text,
         "Forschungszentrum Jülich GmbH; Mohammad J. Eslamibidgoli": attribution_text,
         "Forschungszentrum Juelich GmbH; Mohammad J. Eslamibidgoli": attribution_text,
@@ -2188,6 +2184,8 @@ def _build_explorer_dataset(
     for iri, node in nodes.items():
         node["degree"] = degrees.get(iri, 0)
 
+    registry = taxonomy_registry or {}
+    version = registry.get("version")
     module_map: dict[str, dict[str, Any]] = {
         "schema": {
             "id": "schema",
@@ -2212,8 +2210,8 @@ def _build_explorer_dataset(
         },
         "taxonomy": {
             "id": "taxonomy",
-            "label": "H2KG 2.3 taxonomy",
-            "description": "The complete class hierarchy generated from the approved taxonomy registry.",
+            "label": f"H2KG {version} taxonomy" if version else "H2KG taxonomy",
+            "description": "The complete class hierarchy generated from the taxonomy registry.",
             "nodeCount": sum(1 for node in nodes.values() if "taxonomy" in node.get("modules", [])),
             "edgeCount": sum(1 for link in links.values() if link["module"] == "taxonomy"),
         },
@@ -2235,7 +2233,7 @@ def _build_explorer_dataset(
             "edgeCount": len(links),
             "activeClassCount": sum(1 for term in taxonomy_terms.values() if term.get("disposition") == "active_local_class"),
             "taxonomyVersion": (taxonomy_registry or {}).get("version", "not generated"),
-            "taxonomyGovernanceStatus": "approved" if taxonomy_registry else "not generated",
+            "taxonomyGovernanceStatus": registry.get("governance_status") or "not recorded",
             "workflowUsageCount": len((workflow_usage_registry or {}).get("usage_edges", [])),
         },
         "modules": list(module_map.values()),
@@ -2296,7 +2294,7 @@ def _explore_body(project: dict[str, Any], explorer: dict[str, Any], page_path: 
           <li><strong>Visible link surface:</strong> {overview.get('edgeCount', 0)}</li>
           <li><strong>Active v2 classes:</strong> {overview.get('activeClassCount', 0)}</li>
           <li><strong>Taxonomy version:</strong> {escape(str(overview.get('taxonomyVersion', 'not generated')))}</li>
-          <li><strong>Governance status:</strong> {escape(str(overview.get('taxonomyGovernanceStatus', 'not generated')).replace('-', ' '))}</li>
+          <li><strong>Record-level curation status:</strong> <code>{escape(str(overview.get('taxonomyGovernanceStatus') or 'not recorded'))}</code>. This registry value describes curation, not publication or independent review.</li>
           <li><strong>Profile-derived workflow uses:</strong> {overview.get('workflowUsageCount', 0)}</li>
         </ul>
         <p class="muted">The graph starts with the selected term and its direct visible neighborhood. Expansion is progressive and reversible.</p>
@@ -3047,8 +3045,8 @@ def _release_body(
     </section>
     <section class="stack">
       <article class="card">
-        <p class="eyebrow">TIB Terminology Service submission</p>
-        <h2>Canonical H₂KG {escape(str(tib_submission.get('version', '2.3.1')))} distribution</h2>
+        <p class="eyebrow">TIB metadata preflight (not evidence of submission or indexing)</p>
+        <h2>Canonical H₂KG {escape(str(project.get('version') or tib_submission.get('version') or 'not recorded'))} distribution</h2>
         <p>The full taxonomy is the canonical TIB artifact. The shared core, complete workflow distribution, compatibility graph, examples, profiles, and external-alignment bridge remain separate modules and are not submitted as the primary ontology.</p>
         <ul class="stats">
           <li><strong>Pre-release checks:</strong> {escape('passed' if tib_submission.get('pre_release_ready') else 'blocked')}</li>
@@ -3070,7 +3068,7 @@ def _release_body(
     </section>
     <section class="stack">
       <article class="card">
-        <p class="eyebrow">H2KG {escape(str(tib_submission.get('version', '2.3.1')))} release</p>
+        <p class="eyebrow">H2KG {escape(str(project.get('version') or tib_submission.get('version') or 'not recorded'))} release</p>
         <h2>Intrinsic taxonomy and contextual workflow use</h2>
         <p>The recommended complete distribution combines the H2KG taxonomy, value-free SHACL workflow profiles, and QUDT guidance. Scientific quantities remain Properties or Characteristics; their use as selected inputs is represented through Parameter records and the <code>hasParameter / ofProperty</code> path.</p>
         <p>The 2.2 correction ledger records <strong>{correction.get('decision_counts', {}).get('total', 0)}</strong> parent and definition decisions across <strong>{correction.get('decision_counts', {}).get('unique_classes', 0)}</strong> classes. It distinguishes applied corrections, replacements, splits, retained decisions, and source-ambiguous compatibility terms.</p>
@@ -3115,7 +3113,7 @@ def _release_body(
       <article class="card">
         <p class="eyebrow">Interoperability</p>
         <h2>External semantic alignment</h2>
-        <p>H₂KG {escape(str(alignment.get('h2kg_version', '2.3.1')))} publishes a separate semantic bridge derived from the frozen TIB snapshot dated {escape(str(alignment.get('tib_snapshot_retrieved_at', 'not available')))}. The bridge contains <strong>{alignment.get('mapping_count', 0)}</strong> asserted mappings covering <strong>{alignment.get('mapped_h2kg_class_count', 0)}</strong> H₂KG classes and <strong>{alignment.get('external_ontology_count', 0)}</strong> external ontologies.</p>
+        <p>H₂KG {escape(str(alignment.get('h2kg_version') or project.get('version') or 'not recorded'))} publishes a separate semantic bridge derived from the frozen TIB snapshot dated {escape(str(alignment.get('tib_snapshot_retrieved_at', 'not available')))}. The bridge contains <strong>{alignment.get('mapping_count', 0)}</strong> asserted mappings covering <strong>{alignment.get('mapped_h2kg_class_count', 0)}</strong> H₂KG classes and <strong>{alignment.get('external_ontology_count', 0)}</strong> external ontologies.</p>
         <ul class="stats">
           <li><strong>Discovery scope:</strong> {alignment.get('tib_collection_count', 0)} TIB collections, {alignment.get('tib_unique_ontology_count', 0)} unique ontologies, {alignment.get('tib_collection_membership_count', 0)} collection memberships</li>
           <li><strong>TIB benchmark assertions:</strong> {alignment.get('tib_benchmark_asserted_mapping_count', alignment.get('machine_safe_mapping_count', 0))} ({escape(', '.join(f'{key}={value}' for key, value in alignment.get('tib_asserted_mapping_counts', {}).items()) or 'none')})</li>
@@ -5382,7 +5380,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ${node.local ? `<div class="explorer-inspector__section"><strong>Benchmark evidence, not asserted</strong><div data-external-evidence-for="${escapeHtml(node.id)}"><p>Loading compact benchmark evidence...</p></div></div>` : ""}
         ${node.taxonomy_parent_label || node.taxonomy_top_branch ? `<div class="explorer-inspector__section"><strong>Intrinsic classification</strong><p>Parent: ${escapeHtml(node.taxonomy_parent_label || "Top-level branch")}<br>Top branch: ${escapeHtml(node.taxonomy_top_branch || "Not assigned")}<br>Semantic role: ${escapeHtml(node.taxonomy_role || "Class")}<br>Module: ${escapeHtml(node.taxonomy_module || "core")}</p></div>` : ""}
         ${node.local ? `<div class="explorer-inspector__section"><strong>Workflow usage</strong>${workflowUsageHtml(node)}</div>` : ""}
-        ${node.definition_status ? `<div class="explorer-inspector__section"><strong>Governance</strong><p>Status: ${escapeHtml(node.governance_status || "approved")}<br>Definition status: ${escapeHtml(node.definition_status)}<br>Correction action: ${escapeHtml(node.correction_action || node.migration_action || "retain")}</p></div>` : ""}
+        ${(node.definition_status || node.governance_status) ? `<div class="explorer-inspector__section"><strong>Record-level curation</strong><p>Status: ${escapeHtml(node.governance_status || "not recorded")}<br>This is not the public release status.<br>Definition status: ${escapeHtml(node.definition_status || "not recorded")}<br>Correction action: ${escapeHtml(node.correction_action || node.migration_action || "not recorded")}</p></div>` : ""}
         ${(node.notations || []).length ? `<div class="explorer-inspector__section"><strong>Notation</strong><p>${escapeHtml(node.notations.join("; "))}</p></div>` : ""}
         ${(node.quantity_guidance || []).length ? `<div class="explorer-inspector__section"><strong>Quantity guidance</strong>${node.quantity_guidance.map((row) => `<p>${escapeHtml([row.quantity_kind, row.unit].filter(Boolean).join(" | "))}<br>${escapeHtml(row.description || "")}</p>`).join("")}</div>` : ""}
         ${(node.sources || []).length ? `<div class="explorer-inspector__section"><strong>Source</strong>${node.sources.map((source) => `<p>${source.startsWith("http") ? `<a href="${escapeHtml(source)}">${escapeHtml(source)}</a>` : escapeHtml(source)}</p>`).join("")}</div>` : ""}
